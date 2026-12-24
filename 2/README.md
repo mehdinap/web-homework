@@ -38,7 +38,13 @@
 
 ## ۴. اجزای <span dir="ltr">URL</span>
 
-<pre dir="ltr"><code>ss://asghar:1234!!@ss.myproxy.com:1234#shadowSocks1</code></pre>
+<div dir="ltr">
+
+```text
+ss://asghar:1234!!@ss.myproxy.com:1234#shadowSocks1
+```
+
+</div>
 
 - **طرح‌واره (scheme):** <code dir="ltr">ss</code>
 - **اطلاعات کاربری:** <code dir="ltr">asghar:1234!!</code>. در قالب معمول <span dir="ltr">URI</span>، این بخش پیش از نویسۀ <code dir="ltr">@</code> قرار می‌گیرد؛ در قالب <span dir="ltr">SIP002</span> مربوط به <span dir="ltr">Shadowsocks</span>، دو بخش آن به‌ترتیب **روش رمزنگاری** (<code dir="ltr">asghar</code>) و **گذرواژه** (<code dir="ltr">1234!!</code>) هستند.
@@ -122,21 +128,26 @@
 
 برای آزمایش توکن گرفتن و استفاده از آن:
 
-<pre dir="ltr"><code>cd 2
+<div dir="ltr">
+
+```bash
+cd 2
 docker compose up -d --build
 
 curl -X POST -H 'Content-Type: application/json' \
   -d '{"username":"student","password":"hunter2"}' localhost/auth/login
 
-curl -H "Authorization: Bearer $(./scripts/token.sh)" localhost/get</code></pre>
+curl -H "Authorization: Bearer $(./scripts/token.sh)" localhost/get
+```
+
+</div>
 
 ## استفاده از هوش مصنوعی
 
-جست و گریخته یه سری از بخش‌های جواب‌ها رو می‌دونستم و تعدای هم فقط اسمشون رو شنیده بودم.
-به جز یک مورد رو که برای اطمینان زمان بازبینی سرچ کردم، همه رو با هوش‌مصنوعی نوشتم و ویرایش کردم.
+در این تمرین در چند مورد از هوش مصنوعی کمک گرفته‌ام، مثل:
 
-در بخش عملی، معماری راه‌حل را خودم مشخص کردم و کد پروکسی را با کمک هوش مصنوعی نوشتم؛ سپس آن را خط‌به‌خط بررسی کردم و همهٔ حالت‌های مثبت و منفی را با اجرای واقعی روی <span dir="ltr">Docker</span> آزمودم. از هوش مصنوعی برای بازبینی امنیتی کد هم استفاده کردم؛ مثلاً برای جلوگیری از حملهٔ <span dir="ltr">alg confusion</span> و برای اینکه هدر <span dir="ltr">Authorization</span> به گام داخلی نشت نکند.
-
-**نام مدل:** <span dir="ltr">GPT-6</span> در <span dir="ltr">Codex</span> (گونهٔ دقیق‌تر در این محیط نمایش داده نشده است). **تعداد پارامترها:** در مشخصات در دسترس اعلام نشده است.
+- مرور بعضی مفاهیم
+- کمک در نوشتن بخشی از کد پروکسی
+- ویرایش و مرتب‌سازی متن‌ها
 
 </div>

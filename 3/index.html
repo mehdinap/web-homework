@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>داشبورد پایش HTTP</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>داشبورد پایش HTTP</h1>
+    <div id="user-box" hidden>
+      <span>کاربر: <b id="current-user" dir="ltr"></b></span>
+      <button type="button" id="logout-btn" class="btn btn-light btn-small">خروج</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ورود و ثبت‌نام -->
+    <section id="auth-view">
+      <div id="auth-notice" class="message" role="status" hidden></div>
+      <div class="grid-2">
+        <article class="card">
+          <h2>ورود</h2>
+          <form id="login-form" novalidate>
+            <label for="login-username">نام کاربری</label>
+            <input id="login-username" dir="ltr" autocomplete="username" spellcheck="false">
+            <p class="error" id="login-username-error"></p>
+
+            <label for="login-password">گذرواژه</label>
+            <input id="login-password" type="password" dir="ltr" autocomplete="current-password">
+            <p class="error" id="login-password-error"></p>
+
+            <button type="submit" id="login-submit" class="btn">ورود</button>
+          </form>
+          <div id="login-message" class="message" role="status" hidden></div>
+        </article>
+
+        <article class="card">
+          <h2>ثبت‌نام</h2>
+          <p class="hint">نام کاربری ۳ تا ۳۲ نویسه (حروف انگلیسی، عدد و _) و گذرواژه ۸ تا ۶۴ نویسه.</p>
+          <form id="register-form" novalidate>
+            <label for="register-username">نام کاربری</label>
+            <input id="register-username" dir="ltr" autocomplete="username" spellcheck="false">
+            <p class="error" id="register-username-error"></p>
+
+            <label for="register-password">گذرواژه</label>
+            <input id="register-password" type="password" dir="ltr" autocomplete="new-password">
+            <p class="error" id="register-password-error"></p>
+
+            <button type="submit" id="register-submit" class="btn">ثبت‌نام</button>
+          </form>
+          <div id="register-message" class="message" role="status" hidden></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- داشبورد -->
+    <section id="dashboard-view" hidden>
+      <article class="card">
+        <div class="card-head">
+          <h2>آدرس‌های اینترنتی</h2>
+          <div class="row">
+            <span id="url-count" class="hint"></span>
+            <button type="button" id="refresh-urls-btn" class="btn btn-light btn-small">به‌روزرسانی فهرست</button>
+          </div>
+        </div>
+
+        <div id="urls-message" class="message" role="status" hidden></div>
+        <div id="urls-list" class="list" aria-live="polite"></div>
+
+        <h3>ثبت آدرس جدید</h3>
+        <p class="hint">
+          نشانی با <code dir="ltr">http://</code> یا <code dir="ltr">https://</code> شروع شود؛
+          بازه پایش ۳۰ تا ۳۰۰ ثانیه و آستانه خطا ۰ تا ۱۰۰ است (حداکثر ۲۰ آدرس برای هر کاربر).
+        </p>
+        <form id="add-url-form" novalidate>
+          <div class="form-grid">
+            <div>
+              <label for="add-url-input">نشانی آدرس</label>
+              <input id="add-url-input" type="url" dir="ltr" placeholder="https://example.com" spellcheck="false">
+              <p class="error" id="add-url-url-error"></p>
+            </div>
+            <div>
+              <label for="add-url-interval">بازه پایش (ثانیه)</label>
+              <input id="add-url-interval" type="number" min="30" max="300" step="1" value="60" dir="ltr">
+              <p class="error" id="add-url-interval-error"></p>
+            </div>
+            <div>
+              <label for="add-url-threshold">آستانه خطا</label>
+              <input id="add-url-threshold" type="number" min="0" max="100" step="1" value="3" dir="ltr">
+              <p class="error" id="add-url-threshold-error"></p>
+            </div>
+          </div>
+          <button type="submit" id="add-url-submit" class="btn">افزودن آدرس</button>
+        </form>
+        <div id="add-url-result" class="message" role="status" hidden></div>
+      </article>
+
+      <div class="grid-2">
+        <article class="card">
+          <h2>آمار روزانه</h2>
+          <p class="hint">آمار بر اساس روز UTC محاسبه می‌شود.</p>
+          <form id="stats-form" novalidate>
+            <label for="stats-url">آدرس</label>
+            <select id="stats-url"></select>
+            <label for="stats-date">تاریخ (YYYY-MM-DD)</label>
+            <input id="stats-date" type="date" dir="ltr">
+            <button type="submit" id="stats-submit" class="btn">دریافت آمار</button>
+          </form>
+          <div id="stats-message" class="message" role="status" hidden></div>
+          <div id="stats-result" aria-live="polite"></div>
+        </article>
+
+        <article class="card">
+          <h2>هشدارها</h2>
+          <form id="alerts-form" novalidate>
+            <label for="alerts-url">آدرس</label>
+            <select id="alerts-url"></select>
+            <button type="submit" id="alerts-submit" class="btn">دریافت هشدارها</button>
+          </form>
+          <div id="alerts-message" class="message" role="status" hidden></div>
+          <div id="alerts-result" aria-live="polite"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="demo-api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

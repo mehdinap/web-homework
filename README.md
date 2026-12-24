@@ -1,24 +1,16 @@
-<div align="right" dir="rtl">
+<div dir="rtl">
 
 # تمرین‌های درس مهندسی اینترنت
 
-پاسخ هر تمرین در پوشۀ همان تمرین قرار دارد:
+پاسخ هر تمرین در پوشهٔ همان تمرین قرار دارد:
 
-- **تمرین اول:** پوشۀ <code dir="ltr">1/</code> (تمرین <span dir="ltr">Git</span>)
-- **تمرین دوم:** پوشۀ <code dir="ltr">2/</code> (تمرین عملی <span dir="ltr">HTTP</span>)
-
-## تمرین دوم: تمرین عملی <span dir="ltr">HTTP</span>
-
-پاسخ دو پرسش اول و توضیح بخش عملی در فایل <code dir="ltr">2/README.md</code> نوشته شده است:
-
-- **بخش ۱:** چگونه می‌توان یک سرویس را فقط روی شبکهٔ داخلی اجرا کرد؟
-- **بخش ۲:** فلسفۀ <span dir="ltr">TLS Termination</span>
-- **بخش ۳:** پیاده‌سازی پروکسی معکوس با احراز هویت <span dir="ltr">JWT</span>
-
-کد و پیکربندی بخش عملی:
-
-- <code dir="ltr">2/compose.yaml</code> — پروکسی روی پورت ۸۰ و سرویس قدیمی <span dir="ltr">httpbin</span> روی شبکۀ داخلی
-- <code dir="ltr">2/proxy/</code> — کد پروکسی به زبان <span dir="ltr">Go</span>
-- <code dir="ltr">2/scripts/token.sh</code> — گرفتن توکن برای آزمایش
+- **تمرین اول (Git):** [1/README.md](1/README.md)
+- **تمرین دوم (HTTP):** [2/README.md](2/README.md)
+  - کد پروکسی: `2/proxy/`
+  - [compose.yaml](2/compose.yaml) و [token.sh](2/scripts/token.sh)
+- **تمرین سوم (داشبورد پایش HTTP):** [3/README.md](3/README.md)
+  - **نسخهٔ آنلاین:** [https://mehdinap.github.io/web-homework/3/](https://mehdinap.github.io/web-homework/3/)
+  - کد: `3/index.html`، `3/style.css`، `3/app.js` و `3/demo-api.js`
+  - قرارداد: [http-monitor.yaml](3/http-monitor.yaml)
 
 </div>
